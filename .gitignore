@@ -1,0 +1,16 @@
+# Segredo: cookie de sessão do adventofcode.com
+.env
+
+# Conteúdo do AoC que não deve ser redistribuído (inputs e textos dos puzzles)
+**/input.txt
+**/puzzle.md
+**/example*.txt
+
+# Progresso local e cache do CLI
+.aoc/
+
+# Ambientes
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/

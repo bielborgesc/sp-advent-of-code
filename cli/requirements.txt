@@ -1,0 +1,5 @@
+requests>=2.32
+beautifulsoup4>=4.12
+markdownify>=0.13
+rich>=13.9
+questionary>=2.0

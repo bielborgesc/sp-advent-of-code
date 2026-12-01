@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Ponto de entrada: ./aoc  (ou ./aoc --year 2025)
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV="$ROOT/.venv"
+REQS="$ROOT/cli/requirements.txt"
+STAMP="$VENV/.requirements-installed"
+
+if [ ! -x "$VENV/bin/python" ]; then
+  echo "🎄 Primeira execução: preparando o ambiente Python…"
+  python3 -m venv "$VENV"
+fi
+
+if [ ! -f "$STAMP" ] || [ "$REQS" -nt "$STAMP" ]; then
+  "$VENV/bin/pip" install --quiet --upgrade pip
+  "$VENV/bin/pip" install --quiet -r "$REQS"
+  touch "$STAMP"
+fi
+
+cd "$ROOT"
+PYTHONPATH="$ROOT/cli" exec "$VENV/bin/python" -m aoc "$@"

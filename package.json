@@ -1,0 +1,11 @@
+{
+  "name": "sp-advent-of-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "aoc": "./aoc"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
