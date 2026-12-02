@@ -60,7 +60,10 @@ class State:
         )
 
     def is_solved(self, year: int, day: int, part: int) -> bool:
-        return bool(self.part(year, day, part)["answer"])
+        """Só leitura: não cria registros para dias ainda não jogados."""
+        days = self.data["years"].get(str(year), {}).get("days", {})
+        record = days.get(str(day), {}).get("parts", {}).get(str(part), {})
+        return bool(record.get("answer"))
 
     def stars(self, year: int, day: int) -> int:
         return sum(self.is_solved(year, day, p) for p in (1, 2))
